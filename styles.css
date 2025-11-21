@@ -1,0 +1,371 @@
+/* ====================================
+   1. ESTILOS GENERALES Y RESET
+   ==================================== */
+:root {
+    /* Variables de Color */
+    --color-principal: #333; /* Negro o Gris Oscuro (fondo header, texto) */
+    --color-secundario: #f4f4f4; /* Gris Claro (fondo de inicio) */
+    --color-acento: #007bff; /* Azul (enlaces, hover, detalles) */
+    --color-texto-claro: #fff;
+    --color-precio: #e44d26; /* Rojo anaranjado para precios */
+    --color-whatsapp: #25D366; /* Verde WhatsApp */
+    --color-whatsapp-hover: #1FAF55; 
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--color-principal);
+    background-color: var(--color-texto-claro);
+}
+
+a {
+    color: var(--color-acento);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+main, footer, header {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ====================================
+   2. ENCABEZADO Y NAVEGACIÓN (HEADER & NAV)
+   ==================================== */
+header {
+    background-color: var(--color-principal);
+    color: var(--color-texto-claro);
+    text-align: center;
+    padding: 20px 0;
+    border-bottom: 5px solid var(--color-acento);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* NUEVO: Estilo para la imagen del logo */
+.logo-header {
+    width: 120px; /* Tamaño más adecuado para un logo */
+    height: auto;
+    margin-bottom: 10px;
+    border-radius: 50%; /* Si quieres que sea circular, sino quita esta línea */
+    border: 3px solid var(--color-acento); /* Borde de acento */
+    display: block;
+    margin: 0 auto 10px; /* Centra el logo y da espacio */
+}
+
+header h1 {
+    margin-bottom: 10px;
+    font-size: 2.8em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+
+nav ul li a {
+    color: var(--color-texto-claro);
+    padding: 10px 20px;
+    display: block;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    border-radius: 5px;
+    margin: 0 5px;
+}
+
+nav ul li a:hover {
+    background-color: var(--color-acento);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+/* ====================================
+   3. SECCIONES DE CONTENIDO
+   ==================================== */
+section {
+    padding: 40px 20px;
+    margin-bottom: 30px;
+    background-color: var(--color-texto-claro);
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.05);
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 2.4em;
+    color: var(--color-principal);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+section h2::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-acento);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+
+#inicio {
+    background-color: var(--color-secundario);
+    text-align: center;
+    border-radius: 10px;
+    padding: 60px 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+#inicio p {
+    font-size: 1.2em;
+    max-width: 800px;
+    margin: 15px auto 0;
+    color: #555;
+}
+
+/* ====================================
+   4. GALERÍA DE PRODUCTOS (Flexbox y Tarjetas)
+   ==================================== */
+.galeria-productos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.galeria-productos figure {
+    width: calc(25% - 25px); 
+    min-width: 250px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    background-color: var(--color-texto-claro);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    display: flex; 
+    flex-direction: column; 
+    justify-content: space-between; 
+}
+
+.galeria-productos figure:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15); 
+}
+
+.galeria-productos img {
+    width: 100%;
+    height: 200px; /* Altura uniforme para todas las imágenes */
+    object-fit: cover; 
+    display: block;
+    border-bottom: 1px solid #eee; 
+}
+
+.galeria-productos figcaption {
+    padding: 15px 10px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; 
+    justify-content: space-between;
+}
+
+.galeria-productos figcaption h3 {
+    font-size: 1.3em;
+    margin-bottom: 8px;
+    color: var(--color-principal);
+    min-height: 40px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.galeria-productos figcaption p {
+    font-size: 0.95em;
+    color: #666;
+    margin-bottom: 10px;
+    flex-grow: 1; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.galeria-productos .precio {
+    color: var(--color-precio); 
+    font-weight: 700; 
+    font-size: 1.5em; 
+    margin: 10px 0 15px; 
+}
+
+/* Media Queries para responsividad */
+@media (max-width: 1024px) {
+    .galeria-productos figure {
+        width: calc(33.33% - 25px); /* 3 columnas */
+    }
+}
+
+@media (max-width: 768px) {
+    .galeria-productos figure {
+        width: calc(50% - 25px); /* 2 columnas */
+    }
+}
+
+@media (max-width: 480px) {
+    .galeria-productos figure {
+        width: 100%; /* 1 columna */
+        max-width: 300px;
+    }
+}
+
+/* ====================================
+   5. SECCIÓN DE CONTACTO (ADDRESS)
+   ==================================== */
+#contacto address {
+    text-align: center;
+    font-style: normal; 
+    line-height: 1.8;
+}
+
+#contacto address p {
+    margin-bottom: 5px;
+}
+
+
+/* ====================================
+   6. PIE DE PÁGINA (FOOTER) 
+   ==================================== */
+footer {
+    background-color: var(--color-principal);
+    color: var(--color-texto-claro);
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 -2px 5px rgba(0,0,0,0.1);
+}
+
+footer h2, footer h3 {
+    color: var(--color-texto-claro);
+    margin-bottom: 15px;
+}
+
+footer ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+    display: flex; 
+    justify-content: center;
+    gap: 20px;
+}
+
+footer li {
+    padding: 3px 0;
+}
+
+footer p {
+    font-size: 0.9em;
+    color: #bbb;
+}
+
+/* ====================================
+   7. BOTONES DE ACCIÓN
+   ==================================== */
+
+/* Botón de compra para cada producto (Estilo neutro) */
+.boton-compra {
+    display: inline-block;
+    background-color: var(--color-principal); /* Fondo negro/gris oscuro */
+    color: white !important;
+    padding: 12px 25px; 
+    border-radius: 5px; 
+    margin-top: 15px; 
+    font-weight: bold;
+    font-size: 1em; 
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.boton-compra:hover {
+    background-color: var(--color-acento); /* Azul al pasar el mouse */
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0,0,0,0.15);
+    text-decoration: none;
+}
+
+
+/* Botón principal de WhatsApp (Verde, grande, en Contacto) */
+.boton-whatsapp-principal {
+    display: inline-block;
+    background-color: var(--color-whatsapp); 
+    color: white !important;
+    padding: 18px 40px; 
+    border-radius: 8px; 
+    font-weight: 800; 
+    font-size: 1.4em; 
+    text-transform: uppercase;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4); 
+    letter-spacing: 0.5px;
+    margin-top: 30px;
+}
+
+.boton-whatsapp-principal:hover {
+    background-color: var(--color-whatsapp-hover);
+    transform: translateY(-4px); 
+    box-shadow: 0 8px 20px rgba(37, 211, 102, 0.6);
+    text-decoration: none;
+}
+
+
+/* 8. REDES SOCIALES (FOOTER) */
+.social-links {
+    margin-bottom: 25px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 15px; 
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%; 
+    background-color: var(--color-texto-claro); 
+    color: var(--color-principal); 
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.social-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--color-principal); 
+    transition: stroke 0.3s ease;
+}
+
+/* Efectos al pasar el mouse */
+.social-icon:hover {
+    transform: scale(1.15) rotate(5deg); 
+    background-color: var(--color-acento); 
+}
+
+.social-icon:hover svg {
+    stroke: var(--color-texto-claro); 
+}
